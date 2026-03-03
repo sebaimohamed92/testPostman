@@ -1,0 +1,39 @@
+name: Run API Tests with Newman
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Newman + reporters
+        run: npm install -g newman newman-reporter-html newman-reporter-junitfull
+
+      - name: Run Postman collection
+        run: |
+          newman run collection/authentification.postman_collection.json \
+          -e environnement/Env_Dev.postman_environment.json \
+          --reporters cli,html,junitfull \
+          --reporter-html-export report.html \
+          --reporter-junitfull-export report.xml
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-reports
+          path: |
+            report.html
+            report.xml
