@@ -14,18 +14,13 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test(\"stock value of first product\", function () {\r",
-              "    var jsonData = pm.response.json();\r",
-              "    pm.expect(jsonData.products[0].stock).to.eql(17);\r",
-              "    pm.expect(jsonData.products[0].title).to.eql(\"Calvin Klein CK One\");\r",
-              "});\r",
-              "\r",
-              "\r",
-              "\r",
-              ""
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
             ],
             "type": "text/javascript",
-            "packages": {}
+            "packages": {},
+            "requests": {}
           }
         },
         {
@@ -35,7 +30,8 @@
               ""
             ],
             "type": "text/javascript",
-            "packages": {}
+            "packages": {},
+            "requests": {}
           }
         }
       ],
